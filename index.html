@@ -5,243 +5,426 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Julian Tellez Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Julian Tellez — Salesforce developer (Apex, LWC, integrations) who also builds web apps for real businesses.">
+<meta name="description" content="Julian Tellez — Salesforce developer (Apex, LWC, Experience Cloud, integrations) who also builds modern web apps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: single column "route sheet" — each project is a lane from problem → shipped system. */
+/* Layout: "control room" — live network canvas behind glass panels; dark-first, light variant. */
 :root{
-  --bg:#F3F6F8; --surface:#FFFFFF; --fg:#0D1B26; --muted:#52646F; --line:#D5DEE4;
-  --accent:#0A66C2; --accent-soft:#E1EEFA; --signal:#C98A00; --signal-soft:#FBF1D9;
-  --display:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;
-  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --bg:#060A13; --bg2:#0B1322; --surface:rgba(16,26,44,.72); --surface-solid:#101A2C;
+  --fg:#E8EFF9; --muted:#8C9FB9; --line:rgba(125,170,225,.16);
+  --accent:#38DCFF; --accent-ink:#04121C; --accent2:#FFB547; --ok:#4BE3A0;
+  --glow:rgba(56,220,255,.28); --node:rgba(56,220,255,.75); --edge:rgba(56,220,255,.14);
+  --display:"Unbounded","Segoe UI",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0B141B; --surface:#111E28; --fg:#E6EEF3; --muted:#93A6B2; --line:#223442;
-  --accent:#5AA9F2; --accent-soft:#12304A; --signal:#E9B43C; --signal-soft:#3A2D0E; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0B141B; --surface:#111E28; --fg:#E6EEF3; --muted:#93A6B2; --line:#223442;
-  --accent:#5AA9F2; --accent-soft:#12304A; --signal:#E9B43C; --signal-soft:#3A2D0E; color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F1F5FB; --bg2:#E6EDF7; --surface:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
+  --fg:#0A1426; --muted:#4D5D74; --line:rgba(20,45,90,.13);
+  --accent:#0072B5; --accent-ink:#FFFFFF; --accent2:#A86200; --ok:#0E8A57;
+  --glow:rgba(0,114,181,.16); --node:rgba(0,114,181,.55); --edge:rgba(0,114,181,.12); color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F1F5FB; --bg2:#E6EDF7; --surface:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
+  --fg:#0A1426; --muted:#4D5D74; --line:rgba(20,45,90,.13);
+  --accent:#0072B5; --accent-ink:#FFFFFF; --accent2:#A86200; --ok:#0E8A57;
+  --glow:rgba(0,114,181,.16); --node:rgba(0,114,181,.55); --edge:rgba(0,114,181,.12); color-scheme:light}
 
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1080px;margin:0 auto;padding-block:32px 64px;display:flex;flex-direction:column;gap:88px}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(1200px 600px at 85% -10%,var(--glow),transparent 60%),radial-gradient(900px 500px at -10% 40%,rgba(255,181,71,.07),transparent 60%);
+  background-attachment:fixed}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .4s}
+body.bg-off #net{opacity:0}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding-block:20px 64px;display:flex;flex-direction:column;gap:96px}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12;margin:0;font-weight:600}
 p{margin:0}
-.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glass{background:var(--surface);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
-/* top bar */
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.top-right{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.top nav{display:flex;gap:20px;flex-wrap:wrap}
-.top nav a{color:var(--muted);text-decoration:none;font-size:14px}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;margin-inline:-4px}
+.mark{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.mark i{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
 .top nav a:hover{color:var(--fg)}
-.mark{font-family:var(--display);font-weight:700;font-size:18px}
-.mark span{color:var(--accent)}
-
-/* language switch */
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
-.lang button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:0;background:transparent;color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
-.lang button:hover:not([aria-pressed="true"]){color:var(--fg)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface-solid)}
+.seg button,.ctl{font-family:var(--mono);font-size:12px;letter-spacing:.05em;border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.ctl{border:1px solid var(--line);background:var(--surface-solid);display:inline-flex;align-items:center;gap:6px}
+.ctl:hover,.seg button:hover:not([aria-pressed="true"]){color:var(--fg)}
+.ctl .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.ctl[aria-pressed="true"] .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:24px}
 .hero>*{min-width:0}
-.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700;letter-spacing:-.02em;margin-top:14px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lead{font-size:19px;color:var(--muted);max-width:56ch;margin-top:20px}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-solid);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.hero h1{font-size:clamp(34px,5.4vw,62px);letter-spacing:-.02em;margin-top:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:18px;color:var(--muted);max-width:56ch;margin-top:20px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--fg);background:var(--surface)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--fg);background:var(--surface-solid)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 24px var(--glow)}
 
-/* data-flow card */
-.flow{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;font-family:var(--mono);font-size:13px}
-.flow .row{display:flex;align-items:center;gap:10px;padding:8px 0}
-.flow .src{padding:6px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
-.flow .arrow{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--muted) 0 6px,transparent 6px 11px);min-width:16px}
-.flow .svc{margin:10px 0;padding:12px;border-radius:8px;background:var(--accent-soft);color:var(--fg);text-align:center;font-weight:500}
-.flow .svc small{display:block;color:var(--muted);font-size:12px}
-.flow .outs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.flow .out{padding:8px 10px;border-radius:6px;background:var(--signal-soft);text-align:center}
-.flow figcaption{margin-top:14px;font-family:var(--body);font-size:13px;color:var(--muted)}
+/* console */
+.console{padding:0;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25),0 0 0 1px var(--line)}
+.console .bar{display:flex;gap:6px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.console .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.console .bar span{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.console pre{margin:0;padding:18px;font-family:var(--mono);font-size:13px;line-height:1.75;white-space:pre-wrap;min-height:260px;color:var(--fg)}
+.console .c{color:var(--muted)} .console .k{color:var(--accent)} .console .o{color:var(--ok)} .console .w{color:var(--accent2)}
+.caret{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
-/* stats strip */
-.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
-.strip div{padding:20px 16px;display:flex;flex-direction:column;gap:4px}
-.strip div+div{border-left:1px solid var(--line)}
-.strip strong{font-family:var(--display);font-size:34px;font-variant-numeric:tabular-nums}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:22px;display:flex;flex-direction:column;gap:6px}
+.stat strong{font-family:var(--display);font-size:clamp(28px,3.6vw,40px);font-variant-numeric:tabular-nums;color:var(--accent)}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:14px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:slide 40s linear infinite}
+.track span{font-family:var(--mono);font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-solid);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+body.bg-off .track{animation-play-state:paused}
 
 /* sections */
-.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;max-width:65ch}
-.sec-head h2{font-size:clamp(28px,4vw,40px)}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;max-width:66ch}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px)}
 .sec-head p{color:var(--muted)}
 
-/* project */
-.project{display:grid;grid-template-columns:260px 1fr;gap:40px;padding-block:32px;border-top:1px solid var(--line)}
-.project>*{min-width:0}
-.project aside{display:flex;flex-direction:column;gap:14px}
-.lane{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.lane i{flex:1;height:2px;background:var(--signal);border-radius:2px}
-.project h3{font-size:28px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:var(--fg)}
-.tag.ext{background:var(--signal-soft)}
-.project .body{display:flex;flex-direction:column;gap:18px}
-.project .body>p{max-width:65ch}
-.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 28px;margin:0;padding:0;list-style:none}
-.feat li{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:2px solid var(--line)}
-.feat b{font-weight:600}
-.feat span{color:var(--muted);font-size:15px}
-.links{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;font-weight:600}
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font-family:var(--mono);font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-solid);color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--accent);color:var(--fg);box-shadow:0 0 0 1px var(--accent) inset,0 0 18px var(--glow)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{position:relative;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 40px var(--glow)}
+.card.feature{grid-column:span 2}
+.card .kind{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.pill.sf{color:var(--accent)} .pill.web{color:var(--accent2)}
+.pill.live{color:var(--ok);border-color:var(--ok)}
+.card h3{font-size:21px}
+.card>p{color:var(--muted);max-width:70ch}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.card.feature ul{grid-template-columns:1fr 1fr;gap:8px 24px}
+.card li{position:relative;padding-left:18px;font-size:15px}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--accent);box-shadow:0 0 8px var(--glow)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:6px;background:var(--bg2);color:var(--muted)}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:14px}
+
+/* modern dev */
+.modern{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mod{padding:24px;display:flex;flex-direction:column;gap:10px}
+.mod svg{width:36px;height:36px}
+.mod svg *{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mod h3{font-size:17px}
+.mod p{color:var(--muted);font-size:15px}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.skill h3{font-size:20px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill{padding:24px;display:flex;flex-direction:column;gap:12px}
+.skill h3{font-size:18px}
 .skill ul{margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:6px;font-size:15px}
 .skill ul b{color:var(--fg);font-weight:600}
 
-/* how I work */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
-.steps div{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:2px solid var(--accent)}
-.steps div::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:12px;color:var(--accent)}
-.steps b{font-family:var(--display);font-size:18px}
-.steps p{color:var(--muted);font-size:15px}
-
 /* contact */
-.contact{background:var(--fg);color:var(--bg);border-radius:16px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.contact h2{font-size:clamp(26px,4vw,38px);max-width:22ch}
-.contact p{opacity:.75;margin-top:10px;max-width:50ch}
-.contact .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
-footer{color:var(--muted);font-size:13px;text-align:center}
+.contact{padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,var(--surface),var(--surface)),radial-gradient(600px 200px at 0% 0%,var(--glow),transparent);box-shadow:0 0 60px var(--glow)}
+.contact h2{font-size:clamp(24px,3.6vw,36px);max-width:22ch}
+.contact p{color:var(--muted);margin-top:10px;max-width:50ch}
+footer{color:var(--muted);font-size:13px;text-align:center;font-family:var(--mono)}
 
-@media (max-width:860px){
-  .hero,.project{grid-template-columns:1fr;gap:28px}
-  .skills{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .strip{grid-template-columns:1fr 1fr}
-  .strip div:nth-child(3){border-left:0}
-  .strip div:nth-child(n+3){border-top:1px solid var(--line)}
-}
-@media (max-width:520px){
-  .feat,.steps{grid-template-columns:1fr}
-  .contact{padding:28px 22px}
-  .top nav{gap:14px}
-}
+/* load-in (plays immediately; content is visible at rest) */
 @media (prefers-reduced-motion:no-preference){
-  .btn{transition:transform .15s ease}
-  .btn:hover{transform:translateY(-1px)}
+  .hero>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero>*:nth-child(2){animation-delay:.12s}
+  @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+  .btn{transition:transform .15s ease,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
 }
+@media (prefers-reduced-motion:reduce){.track,.caret{animation:none}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid,.modern,.skills{grid-template-columns:1fr}
+  .card.feature{grid-column:auto}
+  .card.feature ul{grid-template-columns:1fr}
+  .top nav{display:none}
+}
+@media (max-width:480px){
+  .contact{padding:28px 22px}
+  .console pre{font-size:12px}
+}
+body{margin:0}
 </style>
 </head>
 <body>
 
+<canvas id="net" aria-hidden="true"></canvas>
+
 <div class="wrap">
-  <header class="top">
-    <div class="mark">Julian Tellez<span>.</span></div>
-    <div class="top-right">
-      <nav aria-label="Sections">
-        <a href="#work" data-i18n="nav.work">Work</a>
-        <a href="#skills" data-i18n="nav.skills">Skills</a>
-        <a href="#process" data-i18n="nav.process">How I work</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-      </nav>
-      <div class="lang" role="group" aria-label="Language / Idioma">
+  <header class="top glass">
+    <div class="mark"><i></i>Julian Tellez</div>
+    <nav aria-label="Sections">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#modern" data-i18n="nav.modern">How I build</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language / Idioma">
         <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" id="lang-es" data-lang="es" aria-pressed="false">ES</button>
       </div>
+      <button type="button" class="ctl" id="theme-btn" aria-label="Toggle light or dark mode"><span id="theme-ico">☾</span><span id="theme-txt" data-i18n="ctl.dark">Dark</span></button>
+      <button type="button" class="ctl" id="bg-btn" aria-pressed="true"><span class="dot"></span><span data-i18n="ctl.bg">Background</span></button>
     </div>
   </header>
 
   <section class="hero">
     <div>
-      <p class="label" data-i18n="hero.role">Salesforce Developer · Apex · LWC · Integrations</p>
-      <h1 data-i18n="hero.title">I build the <em>Salesforce tools</em> teams actually work in every day.</h1>
-      <p class="lead" data-i18n="hero.lead">I design and ship full Salesforce applications — data model, Apex services, Lightning Web Components, security and CI — for a freight pricing team. Outside the platform I build web apps for small businesses, from landing page to booking system.</p>
+      <span class="status"><i></i><span data-i18n="hero.status">Open to Salesforce developer roles</span></span>
+      <h1 data-i18n="hero.title">Salesforce developer building <em>business-critical apps</em> end to end.</h1>
+      <p class="lead" data-i18n="hero.lead">I design, build and ship complete Salesforce solutions — Apex, Lightning Web Components, Experience Cloud portals, integrations and automation — used daily by operations, sales and finance teams. Off the platform, I build modern web apps with React and JavaScript.</p>
       <div class="cta">
-        <a class="btn primary" href="#work" data-i18n="hero.cta">See the work</a>
+        <a class="btn primary" href="#work" data-i18n="hero.cta">Explore projects</a>
         <a class="btn" href="https://github.com/jtellezs" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <figure class="flow" aria-label="Lane Benchmark data flow">
-      <p class="label" style="margin-bottom:10px" data-i18n="flow.label">Lane Benchmark · data flow</p>
-      <div class="row"><span class="src">rtms__Load__c</span><i class="arrow"></i></div>
-      <div class="row"><span class="src">CarrierQuote formulas</span><i class="arrow"></i></div>
-      <div class="row"><span class="src">Benchmark_Rate__c</span><i class="arrow"></i></div>
-      <div class="svc">LaneSearchService<small data-i18n="flow.svc">radius · lookback · dedupe · per-currency stats</small></div>
-      <div class="outs"><span class="out">Lane Benchmark</span><span class="out" data-i18n="flow.rfp">RFP workbench</span></div>
-      <figcaption data-i18n="flow.caption">One typed search request feeds two Lightning apps used by the pricing desk.</figcaption>
-    </figure>
+    <div class="console glass" aria-label="Deployment console">
+      <div class="bar"><i></i><i></i><i></i><span>~/salesforce · zsh</span></div>
+      <pre id="console"><span class="c"># validate and deploy</span>
+<span class="k">$</span> sf project deploy validate --test-level RunLocalTests
+<span class="o">✓</span> Components validated ........ <span class="o">ok</span>
+<span class="o">✓</span> Apex tests .................. <span class="o">passed</span>
+<span class="o">✓</span> Code coverage ............... <span class="o">ok</span>
+<span class="k">$</span> npm run test:unit
+<span class="o">✓</span> LWC Jest suites ............. <span class="o">passed</span>
+<span class="k">$</span> git push origin main
+<span class="w">→</span> CI pipeline: lint · test · deploy <span class="o">●</span>
+<span class="caret"></span></pre>
+    </div>
   </section>
 
-  <section class="strip" aria-label="Lane Benchmark">
-    <div><strong>60+</strong><span class="label" data-i18n="stat.apex">Apex classes</span></div>
-    <div><strong>43</strong><span class="label" data-i18n="stat.lwc">Lightning Web Components</span></div>
-    <div><strong>96</strong><span class="label" data-i18n="stat.tests">Test suites (Apex + Jest)</span></div>
-    <div><strong>2</strong><span class="label" data-i18n="stat.langs">Languages in-app · EN / FR</span></div>
+  <section class="stats" aria-label="Highlights">
+    <div class="stat glass"><strong data-count="9">9</strong><span class="label" data-i18n="st.apps">Salesforce apps delivered</span></div>
+    <div class="stat glass"><strong data-count="150" data-suffix="+">150+</strong><span class="label" data-i18n="st.apex">Apex classes written</span></div>
+    <div class="stat glass"><strong data-count="100" data-suffix="+">100+</strong><span class="label" data-i18n="st.lwc">Lightning Web Components</span></div>
+    <div class="stat glass"><strong data-count="2">2</strong><span class="label" data-i18n="st.portals">Experience Cloud portals</span></div>
   </section>
+
+  <div class="marquee" aria-label="Technologies">
+    <div class="track">
+      <span>Apex</span><span>Lightning Web Components</span><span>SOQL</span><span>Experience Cloud</span><span>Salesforce Flow</span><span>Batch · Queueable · Schedulable</span><span>Platform Security</span><span>Custom Metadata</span><span>REST APIs</span><span>Mapbox</span><span>Twilio</span><span>Salesforce CLI</span><span>GitHub Actions</span><span>Jest</span><span>React 18</span><span>Vite</span><span>Supabase</span><span>PWA</span><span>Claude Code</span>
+      <span aria-hidden="true">Apex</span><span aria-hidden="true">Lightning Web Components</span><span aria-hidden="true">SOQL</span><span aria-hidden="true">Experience Cloud</span><span aria-hidden="true">Salesforce Flow</span><span aria-hidden="true">Batch · Queueable · Schedulable</span><span aria-hidden="true">Platform Security</span><span aria-hidden="true">Custom Metadata</span><span aria-hidden="true">REST APIs</span><span aria-hidden="true">Mapbox</span><span aria-hidden="true">Twilio</span><span aria-hidden="true">Salesforce CLI</span><span aria-hidden="true">GitHub Actions</span><span aria-hidden="true">Jest</span><span aria-hidden="true">React 18</span><span aria-hidden="true">Vite</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">PWA</span><span aria-hidden="true">Claude Code</span>
+    </div>
+  </div>
 
   <section id="work">
     <div class="sec-head">
       <p class="label" data-i18n="work.eyebrow">Selected work</p>
       <h2 data-i18n="work.title">Projects</h2>
-      <p data-i18n="work.sub">Each one started as a real business problem and ended as a system people use.</p>
+      <p data-i18n="work.sub">Tools built for a logistics operation, described at a high level. Business rules and company data stay private.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" id="f-all" data-filter="all" aria-pressed="true" data-i18n="f.all">All</button>
+      <button type="button" id="f-sf" data-filter="sf" aria-pressed="false">Salesforce</button>
+      <button type="button" id="f-web" data-filter="web" aria-pressed="false" data-i18n="f.web">Web apps</button>
     </div>
 
-    <article class="project">
-      <aside>
-        <div class="lane"><span data-i18n="lb.from">QUOTE</span><i></i><span data-i18n="lb.to">PRICE</span></div>
-        <h3>Lane Benchmark &amp; RFP Tool</h3>
-        <p class="label" data-i18n="lb.kind">Salesforce · Freight logistics</p>
-        <div class="tags">
-          <span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">SOQL</span><span class="tag">Batch Apex</span><span class="tag">Custom Metadata</span><span class="tag">Permission Sets</span><span class="tag ext">Mapbox API</span><span class="tag ext">GitHub Actions</span><span class="tag ext">Jest</span>
-        </div>
-      </aside>
-      <div class="body">
-        <p data-i18n="lb.desc">A pricing platform built inside Salesforce for Trans-Pro Logistics' pricing department. Analysts search years of carrier quotes and RFP bids for any lane, see rate statistics and margin, get a suggested sell price, and price an entire customer RFP from a spreadsheet upload. It replaced a single legacy page and was delivered in 11 planned phases, each with its own design spec.</p>
-        <ul class="feat">
-          <li><b data-i18n="lb.f1t">Lane search engine</b><span data-i18n="lb.f1">Typed query builder over cross-object formulas, radius and lookback filters, merged sources, dedupe and per-currency stats.</span></li>
-          <li><b data-i18n="lb.f2t">RFP workbench</b><span data-i18n="lb.f2">Upload Excel (SheetJS), auto-guess column headers, bulk-price hundreds of lanes inline, export the result.</span></li>
-          <li><b data-i18n="lb.f3t">Mapbox integration</b><span data-i18n="lb.f3">Apex callouts for geocoding and truck routing, cached trip miles and route maps, CSP trusted sites.</span></li>
-          <li><b data-i18n="lb.f4t">Carrier &amp; split lanes</b><span data-i18n="lb.f4">Suggests carriers to ask, intercompany hand-off points and split-lane cost estimates from custom metadata.</span></li>
-          <li><b data-i18n="lb.f5t">Lane trends &amp; market test</b><span data-i18n="lb.f5">Time-bucketed rate trend charts and market test rates to see where a lane is heading.</span></li>
-          <li><b data-i18n="lb.f6t">Built-in help center</b><span data-i18n="lb.f6">Bilingual English/French help content compiled into a static resource and shown in context.</span></li>
-          <li><b data-i18n="lb.f7t">Security model</b><span data-i18n="lb.f7">Permission sets per tool, record access checks and dedicated security tests.</span></li>
-          <li><b data-i18n="lb.f8t">Engineering hygiene</b><span data-i18n="lb.f8">CI with ESLint, Prettier, Jest coverage, PMD and deploy validation against a sandbox on every PR.</span></li>
+    <div class="grid">
+      <article class="card glass feature" data-cat="sf">
+        <div class="kind"><span class="pill sf">Salesforce</span><span class="label" data-i18n="p1.k">In production</span></div>
+        <h3 data-i18n="p1.t">Load Creation &amp; Editor</h3>
+        <p data-i18n="p1.d">A guided, multi-step wizard that replaced a slow manual process for creating and editing shipments. Users build a complete record with stops, quotes, line items, carriers and contacts in one flow, and the system keeps the numbers right automatically.</p>
+        <ul data-i18n="p1.l">
+          <li>Step-by-step wizard with validation at each step</li>
+          <li>Bulk creation of many records in one session</li>
+          <li>Clone and edit from existing records</li>
+          <li>Automatic revenue, cost and margin calculation</li>
+          <li>Trigger → Service → Batch architecture</li>
+          <li>Security and code-quality audit with documented fixes</li>
         </ul>
-        <div class="links"><a href="https://github.com/jtellezs/Lane-Benchmark" target="_blank" rel="noopener" data-i18n="link.repo">View repository ↗</a></div>
-      </div>
-    </article>
+        <div class="tags"><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">Flow</span><span class="tag">Batch</span><span class="tag">Quick Actions</span><span class="tag">Apex Tests</span></div>
+      </article>
 
-    <article class="project">
-      <aside>
-        <div class="lane"><span data-i18n="cb.from">IDEA</span><i></i><span data-i18n="cb.to">LIVE</span></div>
-        <h3>Chirva Barber</h3>
-        <p class="label" data-i18n="cb.kind">Web app · Small business · Bogotá</p>
-        <div class="tags">
-          <span class="tag ext">JavaScript</span><span class="tag ext">HTML / CSS</span><span class="tag ext">Canvas</span><span class="tag ext">WhatsApp</span><span class="tag ext">GitHub Pages</span>
-        </div>
-      </aside>
-      <div class="body">
-        <p data-i18n="cb.desc">A website and booking system for a barbershop, built from the owner's own spec: per-barber scheduling, an online product store and service pricing. Written in plain JavaScript with no framework, so it loads fast and hosts for free.</p>
-        <ul class="feat">
-          <li><b data-i18n="cb.f1t">Per-barber agenda</b><span data-i18n="cb.f1">Customers pick a service, a barber and an open slot. Booked times block automatically, with service durations.</span></li>
-          <li><b data-i18n="cb.f2t">Cancel or reschedule</b><span data-i18n="cb.f2">Clients manage their own appointments, and each barber gets a daily view.</span></li>
-          <li><b data-i18n="cb.f3t">Product store</b><span data-i18n="cb.f3">Catalog driven by one config file, so the owner can change products and prices without touching code.</span></li>
-          <li><b data-i18n="cb.f4t">Brand identity</b><span data-i18n="cb.f4">Custom landing page around the shop's logo, with a canvas-drawn watermark and responsive layout.</span></li>
+      <article class="card glass" data-cat="sf">
+        <div class="kind"><span class="pill sf">Salesforce</span><span class="label">Experience Cloud</span></div>
+        <h3 data-i18n="p2.t">Customer &amp; Partner Portals</h3>
+        <p data-i18n="p2.d">Two self-service portals that give external customers and partners their own login to work with the business directly.</p>
+        <ul data-i18n="p2.l">
+          <li>Quotes, requests, tracking, invoices and dashboards</li>
+          <li>Document exchange, maps and in-portal chat</li>
+          <li>SMS notifications through Twilio</li>
+          <li>Multi-language, with sharing rules per user</li>
         </ul>
-        <div class="links">
-          <a href="https://jtellezs.github.io/chirva-barber-site/" target="_blank" rel="noopener" data-i18n="link.live">Live site ↗</a>
-          <a href="https://github.com/jtellezs/chirva-barber-site" target="_blank" rel="noopener" data-i18n="link.repo2">Repository ↗</a>
-        </div>
+        <div class="tags"><span class="tag">Experience Cloud</span><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">Twilio</span><span class="tag">Sharing</span></div>
+      </article>
+
+      <article class="card glass" data-cat="sf">
+        <div class="kind"><span class="pill sf">Salesforce</span><span class="label" data-i18n="p3.k">Geo search</span></div>
+        <h3 data-i18n="p3.t">Customer Search</h3>
+        <p data-i18n="p3.d">A map-based search that lets sales reps find accounts around any location and manage who owns them.</p>
+        <ul data-i18n="p3.l">
+          <li>Radius search on an interactive map</li>
+          <li>Filters and bulk ownership transfer</li>
+          <li>Ownership rules enforced automatically</li>
+          <li>Scheduled job flags inactive accounts</li>
+        </ul>
+        <div class="tags"><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">Mapbox</span><span class="tag">Triggers</span><span class="tag">Scheduled Apex</span></div>
+      </article>
+
+      <article class="card glass" data-cat="sf">
+        <div class="kind"><span class="pill sf">Salesforce</span><span class="label" data-i18n="p4.k">Analytics</span></div>
+        <h3 data-i18n="p4.t">Pricing Benchmark &amp; RFP Workbench</h3>
+        <p data-i18n="p4.d">Gives the pricing team historical market data in seconds and lets them price large customer bids from a spreadsheet.</p>
+        <ul data-i18n="p4.l">
+          <li>Search and statistics over historical data</li>
+          <li>Excel upload with automatic column mapping</li>
+          <li>Trend charts and route maps</li>
+          <li>Bilingual in-app help center</li>
+        </ul>
+        <div class="tags"><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">REST callouts</span><span class="tag">Jest</span><span class="tag">CI</span></div>
+      </article>
+
+      <article class="card glass" data-cat="sf">
+        <div class="kind"><span class="pill sf">Salesforce</span><span class="label" data-i18n="p5.k">Recommendation</span></div>
+        <h3 data-i18n="p5.t">Carrier Matching Engine</h3>
+        <p data-i18n="p5.d">Scores and ranks the best partners for each job, so the team calls the right people first.</p>
+        <ul data-i18n="p5.l">
+          <li>Weighted scoring across several signals</li>
+          <li>Location-aware ranking with a map view</li>
+          <li>Explainable results the team can trust</li>
+        </ul>
+        <div class="tags"><span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">Visualforce</span><span class="tag">Apex Tests</span></div>
+      </article>
+
+      <article class="card glass" data-cat="sf">
+        <div class="kind"><span class="pill sf">Salesforce</span><span class="label" data-i18n="p6.k">Finance</span></div>
+        <h3 data-i18n="p6.t">Credit Limit Engine</h3>
+        <p data-i18n="p6.d">Keeps customer balances and credit limits up to date in real time, without slowing users down.</p>
+        <ul data-i18n="p6.l">
+          <li>Asynchronous updates with Queueable Apex</li>
+          <li>Backfill batch and scheduled recalculation</li>
+          <li>Settings and kill switch in Custom Metadata</li>
+        </ul>
+        <div class="tags"><span class="tag">Apex</span><span class="tag">Queueable</span><span class="tag">Batch</span><span class="tag">Custom Metadata</span></div>
+      </article>
+
+      <article class="card glass" data-cat="sf">
+        <div class="kind"><span class="pill sf">Salesforce</span><span class="label" data-i18n="p7.k">Security</span></div>
+        <h3 data-i18n="p7.t">Account Access Manager</h3>
+        <p data-i18n="p7.d">Grants people temporary or permanent access to records and removes it automatically when it expires.</p>
+        <ul data-i18n="p7.l">
+          <li>Apex managed sharing</li>
+          <li>Time-limited access with automatic cleanup</li>
+          <li>Well tested, with a written test plan</li>
+        </ul>
+        <div class="tags"><span class="tag">Apex Sharing</span><span class="tag">Queueable</span><span class="tag">Batch</span><span class="tag">LWC</span></div>
+      </article>
+
+      <article class="card glass" data-cat="sf">
+        <div class="kind"><span class="pill sf">Salesforce</span><span class="label" data-i18n="p8.k">Integration</span></div>
+        <h3 data-i18n="p8.t">Shipment Status Integration</h3>
+        <p data-i18n="p8.d">Sends status updates to an external partner automatically, every few minutes, without anyone touching it.</p>
+        <ul data-i18n="p8.l">
+          <li>Self-rescheduling batch job</li>
+          <li>Retries and status mapping</li>
+          <li>Logging for every message sent</li>
+        </ul>
+        <div class="tags"><span class="tag">Batch</span><span class="tag">Schedulable</span><span class="tag">Flow</span><span class="tag">Email services</span></div>
+      </article>
+
+      <article class="card glass" data-cat="web">
+        <div class="kind"><span class="pill web" data-i18n="pill.web">Web app</span><span class="pill live" data-i18n="pill.live">● Live</span></div>
+        <h3>Chirva Barber</h3>
+        <p data-i18n="w1.d">Website and booking system for a barbershop in Bogotá: per-barber scheduling, an online store and service pricing.</p>
+        <ul data-i18n="w1.l">
+          <li>Book by barber, service and open slot</li>
+          <li>Cancel or reschedule, with a daily view per barber</li>
+          <li>Store catalog editable from one config file</li>
+        </ul>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Canvas</span><span class="tag">GitHub Pages</span></div>
+        <div class="links"><a href="https://jtellezs.github.io/chirva-barber-site/" target="_blank" rel="noopener" data-i18n="link.live">Live site ↗</a><a href="https://github.com/jtellezs/chirva-barber-site" target="_blank" rel="noopener" data-i18n="link.code">Code ↗</a></div>
+      </article>
+
+      <article class="card glass" data-cat="web">
+        <div class="kind"><span class="pill web" data-i18n="pill.web">Web app</span><span class="label">React</span></div>
+        <h3 data-i18n="w2.t">Project &amp; Schedule Tracker</h3>
+        <p data-i18n="w2.d">A full project management app: Kanban board, tasks, calendar, dashboard, notes and a rich-text editor.</p>
+        <ul data-i18n="w2.l">
+          <li>React 18 + Vite front end</li>
+          <li>Supabase database and auth</li>
+          <li>Multi-language, deployed on Netlify</li>
+        </ul>
+        <div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Supabase</span><span class="tag">TipTap</span><span class="tag">Netlify</span></div>
+      </article>
+
+      <article class="card glass" data-cat="web">
+        <div class="kind"><span class="pill web" data-i18n="pill.web">Web app</span><span class="label">PWA</span></div>
+        <h3 data-i18n="w3.t">Office Space Planner</h3>
+        <p data-i18n="w3.d">An installable app that works offline for mapping an office floor and seating people.</p>
+        <ul data-i18n="w3.l">
+          <li>Drag-and-drop floor layout</li>
+          <li>CSV import and export</li>
+          <li>Zero dependencies, works offline</li>
+        </ul>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Service Worker</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="modern">
+    <div class="sec-head">
+      <p class="label" data-i18n="m.eyebrow">Modern development</p>
+      <h2 data-i18n="m.title">How I build</h2>
+      <p data-i18n="m.sub">Current tools and practices I use every day to ship faster without breaking production.</p>
+    </div>
+    <div class="modern">
+      <div class="mod glass">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="9" width="24" height="18" rx="4"/><circle cx="13" cy="18" r="2"/><circle cx="23" cy="18" r="2"/><path d="M18 9V4M15 4h6"/></svg>
+        <h3 data-i18n="m1.t">AI-assisted development</h3>
+        <p data-i18n="m1.d">I work with AI coding agents (Claude Code) using project context files, so I can spend my time on design, review and testing.</p>
       </div>
-    </article>
+      <div class="mod glass">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 5h13l5 5v21H9z"/><path d="M22 5v5h5M13 17h10M13 22h10M13 27h6"/></svg>
+        <h3 data-i18n="m2.t">Spec-driven delivery</h3>
+        <p data-i18n="m2.d">Each phase starts with a short design spec and a plan, then ships as a small, reviewable release.</p>
+      </div>
+      <div class="mod glass">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="8" cy="18" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="28" cy="26" r="3"/><path d="M11 18h6l8-8M17 18l8 8"/></svg>
+        <h3 data-i18n="m3.t">CI/CD pipelines</h3>
+        <p data-i18n="m3.d">GitHub Actions runs lint, formatting, unit tests and deploy validation against a sandbox on every change.</p>
+      </div>
+      <div class="mod glass">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4l11 4v9c0 7-5 12-11 15C12 29 7 24 7 17V8z"/><path d="M13 18l4 4 7-8"/></svg>
+        <h3 data-i18n="m4.t">Security by default</h3>
+        <p data-i18n="m4.d">Permission sets, sharing and field-level checks, plus security audits with documented fixes.</p>
+      </div>
+      <div class="mod glass">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 10h24M6 18h24M6 26h24"/><circle cx="12" cy="10" r="2"/><circle cx="22" cy="18" r="2"/><circle cx="15" cy="26" r="2"/></svg>
+        <h3 data-i18n="m5.t">Scalable async design</h3>
+        <p data-i18n="m5.d">Trigger → Service → Batch/Queueable patterns that stay within governor limits as data grows.</p>
+      </div>
+      <div class="mod glass">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 28V16M15 28V10M22 28V19M29 28V6"/></svg>
+        <h3 data-i18n="m6.t">Automated testing</h3>
+        <p data-i18n="m6.d">Apex test classes with data factories, Jest for components, and coverage tracked in CI.</p>
+      </div>
+    </div>
   </section>
 
   <section id="skills">
@@ -250,63 +433,49 @@ footer{color:var(--muted);font-size:13px;text-align:center}
       <h2 data-i18n="sk.title">What I bring to a team</h2>
     </div>
     <div class="skills">
-      <div class="skill">
+      <div class="skill glass">
         <p class="label" data-i18n="sk1.label">Salesforce platform</p>
         <h3 data-i18n="sk1.title">Core development</h3>
         <ul data-i18n="sk1.list">
-          <li><b>Apex</b>: service layers, query builders, controllers</li>
-          <li><b>Batch &amp; Schedulable</b> Apex for data jobs</li>
-          <li><b>Lightning Web Components</b> and Message Channels</li>
-          <li><b>Data model</b>: custom objects, formulas, Custom Metadata Types</li>
-          <li><b>Security</b>: permission sets, sharing, FLS checks</li>
-          <li>Working alongside managed packages (rtms)</li>
+          <li><b>Apex</b>: services, controllers, triggers</li>
+          <li><b>Async</b>: Batch, Queueable, Schedulable</li>
+          <li><b>Lightning Web Components</b></li>
+          <li><b>Experience Cloud</b> portals</li>
+          <li><b>Flow</b> and quick actions</li>
+          <li><b>Data model</b> and Custom Metadata</li>
         </ul>
       </div>
-      <div class="skill">
+      <div class="skill glass">
         <p class="label" data-i18n="sk2.label">Delivery</p>
         <h3 data-i18n="sk2.title">DevOps &amp; quality</h3>
         <ul data-i18n="sk2.list">
-          <li><b>Salesforce CLI</b> (sf), manifests, destructive changes</li>
-          <li><b>CI/CD</b> with GitHub Actions and deploy validation</li>
-          <li><b>Testing</b>: Apex tests, test data factories, Jest for LWC</li>
-          <li>ESLint, Prettier, PMD, Husky pre-commit hooks</li>
-          <li>Sandbox refresh and release runbooks</li>
+          <li><b>Salesforce CLI</b> and source-driven development</li>
+          <li><b>CI/CD</b> with GitHub Actions</li>
+          <li><b>Testing</b>: Apex and Jest</li>
+          <li>ESLint, Prettier, PMD, pre-commit hooks</li>
+          <li>Security audits and release runbooks</li>
         </ul>
       </div>
-      <div class="skill">
+      <div class="skill glass">
         <p class="label" data-i18n="sk3.label">Beyond Salesforce</p>
-        <h3 data-i18n="sk3.title">External development</h3>
+        <h3 data-i18n="sk3.title">Integrations &amp; web</h3>
         <ul data-i18n="sk3.list">
-          <li><b>REST integrations</b>: Mapbox geocoding and routing</li>
-          <li><b>JavaScript</b>, HTML and CSS web apps</li>
-          <li><b>Python</b> and shell scripting for metadata generation</li>
-          <li>Excel import/export in the browser (SheetJS)</li>
-          <li>Static hosting with GitHub Pages</li>
+          <li><b>REST integrations</b>: Mapbox, Twilio, email</li>
+          <li><b>React</b>, Vite and Supabase</li>
+          <li><b>JavaScript</b>, HTML, CSS, PWAs</li>
+          <li><b>Python</b> and Node scripting</li>
+          <li>Excel import/export in the browser</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="process">
-    <div class="sec-head">
-      <p class="label" data-i18n="pr.eyebrow">Process</p>
-      <h2 data-i18n="pr.title">How I work</h2>
-      <p data-i18n="pr.sub">The same steps took Lane Benchmark from one legacy page to a full pricing suite.</p>
-    </div>
-    <div class="steps">
-      <div><b data-i18n="pr.s1t">Understand the desk</b><p data-i18n="pr.s1">Sit with the users, learn the data and write down the real workflow.</p></div>
-      <div><b data-i18n="pr.s2t">Write the spec</b><p data-i18n="pr.s2">A short design doc per phase: scope, data model, risks.</p></div>
-      <div><b data-i18n="pr.s3t">Ship in phases</b><p data-i18n="pr.s3">Small releases, each tested and validated in a sandbox first.</p></div>
-      <div><b data-i18n="pr.s4t">Document it</b><p data-i18n="pr.s4">Runbooks for developers and in-app help for users, in their language.</p></div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
+  <section id="contact" class="contact glass">
     <div>
-      <h2 data-i18n="ct.title">Looking for a Salesforce developer?</h2>
+      <h2 data-i18n="ct.title">Let's build something that works.</h2>
       <p data-i18n="ct.sub">I'm open to Salesforce developer roles and freelance projects, on the platform or off it.</p>
     </div>
-    <a class="btn" href="https://github.com/jtellezs" target="_blank" rel="noopener">github.com/jtellezs ↗</a>
+    <a class="btn primary" href="https://github.com/jtellezs" target="_blank" rel="noopener">github.com/jtellezs ↗</a>
   </section>
 
   <footer>© 2026 Julian Tellez</footer>
@@ -315,73 +484,188 @@ footer{color:var(--muted);font-size:13px;text-align:center}
 <script>
 (function(){
   var ES = {
-    "nav.work":"Proyectos","nav.skills":"Habilidades","nav.process":"Cómo trabajo","nav.contact":"Contacto",
-    "hero.role":"Desarrollador Salesforce · Apex · LWC · Integraciones",
-    "hero.title":"Construyo las <em>herramientas en Salesforce</em> con las que los equipos trabajan todos los días.",
-    "hero.lead":"Diseño y entrego aplicaciones completas en Salesforce — modelo de datos, servicios Apex, Lightning Web Components, seguridad e integración continua — para un equipo de pricing de transporte de carga. Fuera de la plataforma, desarrollo aplicaciones web para pequeños negocios, desde la página de inicio hasta el sistema de reservas.",
+    "nav.work":"Proyectos","nav.modern":"Cómo trabajo","nav.skills":"Habilidades","nav.contact":"Contacto",
+    "ctl.dark":"Oscuro","ctl.light":"Claro","ctl.bg":"Fondo",
+    "hero.status":"Disponible para roles de desarrollador Salesforce",
+    "hero.title":"Desarrollador Salesforce que construye <em>aplicaciones críticas</em> de principio a fin.",
+    "hero.lead":"Diseño, construyo y entrego soluciones completas en Salesforce — Apex, Lightning Web Components, portales en Experience Cloud, integraciones y automatización — que equipos de operaciones, ventas y finanzas usan todos los días. Fuera de la plataforma, desarrollo aplicaciones web modernas con React y JavaScript.",
     "hero.cta":"Ver proyectos",
-    "flow.label":"Lane Benchmark · flujo de datos",
-    "flow.svc":"radio · periodo · sin duplicados · estadísticas por moneda",
-    "flow.rfp":"Mesa de RFP",
-    "flow.caption":"Una sola búsqueda tipada alimenta dos aplicaciones Lightning que usa el equipo de pricing.",
-    "stat.apex":"Clases Apex","stat.lwc":"Lightning Web Components","stat.tests":"Suites de pruebas (Apex + Jest)","stat.langs":"Idiomas en la app · EN / FR",
+    "st.apps":"Apps Salesforce entregadas","st.apex":"Clases Apex escritas","st.lwc":"Lightning Web Components","st.portals":"Portales Experience Cloud",
     "work.eyebrow":"Trabajo destacado","work.title":"Proyectos",
-    "work.sub":"Cada uno empezó como un problema real de negocio y terminó como un sistema que la gente usa.",
-    "lb.from":"COTIZACIÓN","lb.to":"PRECIO","lb.kind":"Salesforce · Logística de carga",
-    "lb.desc":"Una plataforma de pricing construida dentro de Salesforce para el departamento de pricing de Trans-Pro Logistics. Los analistas buscan años de cotizaciones de transportistas y ofertas de RFP para cualquier ruta, ven estadísticas de tarifas y margen, obtienen un precio de venta sugerido y cotizan un RFP completo de un cliente subiendo una hoja de cálculo. Reemplazó una página antigua y se entregó en 11 fases planificadas, cada una con su propio documento de diseño.",
-    "lb.f1t":"Motor de búsqueda de rutas","lb.f1":"Constructor de consultas tipado sobre fórmulas entre objetos, filtros de radio y periodo, fuentes combinadas, eliminación de duplicados y estadísticas por moneda.",
-    "lb.f2t":"Mesa de trabajo de RFP","lb.f2":"Carga de Excel (SheetJS), detección automática de columnas, cotización masiva de cientos de rutas y exportación del resultado.",
-    "lb.f3t":"Integración con Mapbox","lb.f3":"Llamadas Apex para geocodificación y rutas de camión, millas de viaje en caché, mapas de ruta y sitios confiables CSP.",
-    "lb.f4t":"Transportistas y rutas divididas","lb.f4":"Sugiere a qué transportistas preguntar, puntos de entrega entre compañías y costos estimados de rutas divididas desde metadatos personalizados.",
-    "lb.f5t":"Tendencias y prueba de mercado","lb.f5":"Gráficas de tendencia de tarifas por periodos y tarifas de prueba de mercado para ver hacia dónde va una ruta.",
-    "lb.f6t":"Centro de ayuda integrado","lb.f6":"Contenido de ayuda bilingüe inglés/francés compilado en un recurso estático y mostrado en contexto.",
-    "lb.f7t":"Modelo de seguridad","lb.f7":"Conjuntos de permisos por herramienta, validación de acceso a registros y pruebas de seguridad dedicadas.",
-    "lb.f8t":"Buenas prácticas de ingeniería","lb.f8":"CI con ESLint, Prettier, cobertura de Jest, PMD y validación de despliegue contra un sandbox en cada PR.",
-    "link.repo":"Ver repositorio ↗","link.live":"Sitio en vivo ↗","link.repo2":"Repositorio ↗",
-    "cb.from":"IDEA","cb.to":"EN VIVO","cb.kind":"App web · Pequeño negocio · Bogotá",
-    "cb.desc":"Un sitio web y sistema de reservas para una barbería, construido a partir de la especificación del dueño: agenda por barbero, tienda de productos en línea y precios de servicios. Escrito en JavaScript puro, sin frameworks, para que cargue rápido y se aloje gratis.",
-    "cb.f1t":"Agenda por barbero","cb.f1":"El cliente elige servicio, barbero y un horario libre. Los horarios ocupados se bloquean automáticamente según la duración del servicio.",
-    "cb.f2t":"Cancelar o reprogramar","cb.f2":"Los clientes gestionan sus propias citas y cada barbero tiene una vista diaria.",
-    "cb.f3t":"Tienda de productos","cb.f3":"Catálogo manejado desde un solo archivo de configuración, para que el dueño cambie productos y precios sin tocar código.",
-    "cb.f4t":"Identidad de marca","cb.f4":"Página de inicio diseñada alrededor del logo de la barbería, con marca de agua dibujada en canvas y diseño adaptable.",
+    "work.sub":"Herramientas construidas para una operación logística, descritas a alto nivel. Las reglas de negocio y los datos de la empresa se mantienen privados.",
+    "f.all":"Todos","f.web":"Apps web",
+    "p1.k":"En producción","p1.t":"Creación y Edición de Cargas",
+    "p1.d":"Un asistente guiado de varios pasos que reemplazó un proceso manual lento para crear y editar envíos. El usuario arma un registro completo con paradas, cotizaciones, líneas, transportistas y contactos en un solo flujo, y el sistema mantiene los números correctos automáticamente.",
+    "p1.l":"<li>Asistente paso a paso con validación en cada etapa</li><li>Creación masiva de muchos registros en una sola sesión</li><li>Clonar y editar a partir de registros existentes</li><li>Cálculo automático de ingreso, costo y margen</li><li>Arquitectura Trigger → Service → Batch</li><li>Auditoría de seguridad y calidad con correcciones documentadas</li>",
+    "p2.t":"Portales de Clientes y Socios",
+    "p2.d":"Dos portales de autoservicio que dan a clientes y socios externos su propio acceso para trabajar directamente con el negocio.",
+    "p2.l":"<li>Cotizaciones, solicitudes, seguimiento, facturas y tableros</li><li>Intercambio de documentos, mapas y chat dentro del portal</li><li>Notificaciones por SMS con Twilio</li><li>Multi-idioma, con reglas de visibilidad por usuario</li>",
+    "p3.k":"Búsqueda geográfica","p3.t":"Búsqueda de Clientes",
+    "p3.d":"Una búsqueda sobre mapa que permite a los vendedores encontrar cuentas alrededor de cualquier ubicación y gestionar a quién pertenecen.",
+    "p3.l":"<li>Búsqueda por radio en un mapa interactivo</li><li>Filtros y transferencia masiva de propietario</li><li>Reglas de propiedad aplicadas automáticamente</li><li>Proceso programado que marca cuentas inactivas</li>",
+    "p4.k":"Analítica","p4.t":"Benchmark de Precios y Mesa de RFP",
+    "p4.d":"Le da al equipo de pricing datos históricos del mercado en segundos y le permite cotizar licitaciones grandes desde una hoja de cálculo.",
+    "p4.l":"<li>Búsqueda y estadísticas sobre datos históricos</li><li>Carga de Excel con mapeo automático de columnas</li><li>Gráficas de tendencia y mapas de ruta</li><li>Centro de ayuda bilingüe dentro de la app</li>",
+    "p5.k":"Recomendación","p5.t":"Motor de Selección de Transportistas",
+    "p5.d":"Califica y ordena a los mejores socios para cada trabajo, para que el equipo llame primero a las personas correctas.",
+    "p5.l":"<li>Puntaje ponderado con varias señales</li><li>Ranking por ubicación con vista de mapa</li><li>Resultados explicables en los que el equipo confía</li>",
+    "p6.k":"Finanzas","p6.t":"Motor de Límite de Crédito",
+    "p6.d":"Mantiene saldos y límites de crédito de clientes actualizados en tiempo real, sin hacer más lento el trabajo de los usuarios.",
+    "p6.l":"<li>Actualizaciones asíncronas con Queueable Apex</li><li>Batch de recarga y recálculo programado</li><li>Configuración e interruptor de apagado en Custom Metadata</li>",
+    "p7.k":"Seguridad","p7.t":"Gestor de Acceso a Cuentas",
+    "p7.d":"Otorga acceso temporal o permanente a registros y lo retira automáticamente cuando vence.",
+    "p7.l":"<li>Apex managed sharing</li><li>Acceso con vencimiento y limpieza automática</li><li>Bien probado, con plan de pruebas escrito</li>",
+    "p8.k":"Integración","p8.t":"Integración de Estado de Envíos",
+    "p8.d":"Envía actualizaciones de estado a un socio externo automáticamente, cada pocos minutos, sin intervención manual.",
+    "p8.l":"<li>Proceso batch que se reprograma solo</li><li>Reintentos y mapeo de estados</li><li>Registro de cada mensaje enviado</li>",
+    "pill.web":"App web","pill.live":"● En vivo",
+    "w1.d":"Sitio web y sistema de reservas para una barbería en Bogotá: agenda por barbero, tienda en línea y precios de servicios.",
+    "w1.l":"<li>Reserva por barbero, servicio y horario libre</li><li>Cancelar o reprogramar, con vista diaria por barbero</li><li>Catálogo de tienda editable desde un archivo de configuración</li>",
+    "link.live":"Sitio en vivo ↗","link.code":"Código ↗",
+    "w2.t":"Gestor de Proyectos y Agenda",
+    "w2.d":"Una app completa de gestión de proyectos: tablero Kanban, tareas, calendario, dashboard, notas y editor de texto enriquecido.",
+    "w2.l":"<li>Front end con React 18 + Vite</li><li>Base de datos y autenticación con Supabase</li><li>Multi-idioma, desplegada en Netlify</li>",
+    "w3.t":"Planificador de Oficinas",
+    "w3.d":"Una app instalable que funciona sin conexión para mapear el piso de una oficina y asignar puestos.",
+    "w3.l":"<li>Diseño del piso con arrastrar y soltar</li><li>Importación y exportación CSV</li><li>Sin dependencias, funciona sin conexión</li>",
+    "m.eyebrow":"Desarrollo moderno","m.title":"Cómo construyo",
+    "m.sub":"Herramientas y prácticas actuales que uso todos los días para entregar más rápido sin romper producción.",
+    "m1.t":"Desarrollo asistido por IA","m1.d":"Trabajo con agentes de código con IA (Claude Code) usando archivos de contexto del proyecto, para dedicar mi tiempo al diseño, la revisión y las pruebas.",
+    "m2.t":"Entregas guiadas por especificación","m2.d":"Cada fase empieza con una especificación de diseño corta y un plan, y se entrega como una versión pequeña y fácil de revisar.",
+    "m3.t":"Pipelines CI/CD","m3.d":"GitHub Actions ejecuta lint, formato, pruebas unitarias y validación de despliegue contra un sandbox en cada cambio.",
+    "m4.t":"Seguridad por defecto","m4.d":"Conjuntos de permisos, sharing y validación a nivel de campo, además de auditorías de seguridad con correcciones documentadas.",
+    "m5.t":"Diseño asíncrono escalable","m5.d":"Patrones Trigger → Service → Batch/Queueable que respetan los límites de la plataforma a medida que crecen los datos.",
+    "m6.t":"Pruebas automatizadas","m6.d":"Clases de prueba en Apex con fábricas de datos, Jest para componentes y cobertura medida en CI.",
     "sk.eyebrow":"Herramientas","sk.title":"Lo que aporto a un equipo",
     "sk1.label":"Plataforma Salesforce","sk1.title":"Desarrollo principal",
-    "sk1.list":"<li><b>Apex</b>: capas de servicio, constructores de consultas, controladores</li><li><b>Batch y Schedulable</b> Apex para procesos de datos</li><li><b>Lightning Web Components</b> y Message Channels</li><li><b>Modelo de datos</b>: objetos personalizados, fórmulas, Custom Metadata Types</li><li><b>Seguridad</b>: conjuntos de permisos, sharing, validación FLS</li><li>Trabajo junto a paquetes administrados (rtms)</li>",
+    "sk1.list":"<li><b>Apex</b>: servicios, controladores, triggers</li><li><b>Asíncrono</b>: Batch, Queueable, Schedulable</li><li><b>Lightning Web Components</b></li><li>Portales en <b>Experience Cloud</b></li><li><b>Flow</b> y acciones rápidas</li><li><b>Modelo de datos</b> y Custom Metadata</li>",
     "sk2.label":"Entrega","sk2.title":"DevOps y calidad",
-    "sk2.list":"<li><b>Salesforce CLI</b> (sf), manifiestos, cambios destructivos</li><li><b>CI/CD</b> con GitHub Actions y validación de despliegue</li><li><b>Pruebas</b>: tests de Apex, fábricas de datos de prueba, Jest para LWC</li><li>ESLint, Prettier, PMD, hooks de pre-commit con Husky</li><li>Guías de refresco de sandbox y de despliegue</li>",
-    "sk3.label":"Más allá de Salesforce","sk3.title":"Desarrollo externo",
-    "sk3.list":"<li><b>Integraciones REST</b>: geocodificación y rutas con Mapbox</li><li>Aplicaciones web con <b>JavaScript</b>, HTML y CSS</li><li>Scripts en <b>Python</b> y shell para generar metadatos</li><li>Importación/exportación de Excel en el navegador (SheetJS)</li><li>Hosting estático con GitHub Pages</li>",
-    "pr.eyebrow":"Proceso","pr.title":"Cómo trabajo",
-    "pr.sub":"Los mismos pasos llevaron a Lane Benchmark de una página antigua a una suite completa de pricing.",
-    "pr.s1t":"Entender al equipo","pr.s1":"Sentarme con los usuarios, conocer los datos y documentar el flujo de trabajo real.",
-    "pr.s2t":"Escribir la especificación","pr.s2":"Un documento de diseño corto por fase: alcance, modelo de datos, riesgos.",
-    "pr.s3t":"Entregar por fases","pr.s3":"Entregas pequeñas, cada una probada y validada primero en un sandbox.",
-    "pr.s4t":"Documentarlo","pr.s4":"Guías para desarrolladores y ayuda dentro de la app para los usuarios, en su idioma.",
-    "ct.title":"¿Buscas un desarrollador Salesforce?",
+    "sk2.list":"<li><b>Salesforce CLI</b> y desarrollo basado en código fuente</li><li><b>CI/CD</b> con GitHub Actions</li><li><b>Pruebas</b>: Apex y Jest</li><li>ESLint, Prettier, PMD, hooks de pre-commit</li><li>Auditorías de seguridad y guías de despliegue</li>",
+    "sk3.label":"Más allá de Salesforce","sk3.title":"Integraciones y web",
+    "sk3.list":"<li><b>Integraciones REST</b>: Mapbox, Twilio, correo</li><li><b>React</b>, Vite y Supabase</li><li><b>JavaScript</b>, HTML, CSS, PWAs</li><li>Scripts en <b>Python</b> y Node</li><li>Importación/exportación de Excel en el navegador</li>",
+    "ct.title":"Construyamos algo que funcione.",
     "ct.sub":"Estoy abierto a roles de desarrollador Salesforce y a proyectos freelance, dentro o fuera de la plataforma."
   };
-  var nodes = document.querySelectorAll("[data-i18n]");
-  var EN = {};
-  nodes.forEach(function(n){ EN[n.getAttribute("data-i18n")] = n.innerHTML; });
-  var buttons = document.querySelectorAll(".lang button");
+  var root = document.documentElement;
+  function store(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k);}catch(e){ return null; } }
 
-  function setLang(lang){
-    var dict = lang === "es" ? ES : EN;
-    nodes.forEach(function(n){
-      var v = dict[n.getAttribute("data-i18n")];
-      if (v != null) n.innerHTML = v;
-    });
-    document.documentElement.lang = lang;
-    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
-    try { localStorage.setItem("portfolio-lang", lang); } catch(e) {}
+  /* ---------- language ---------- */
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var EN = {"ctl.light":"Light"};
+  nodes.forEach(function(n){ EN[n.getAttribute("data-i18n")] = n.innerHTML; });
+  var lang = "en";
+  function t(k){ var d = lang==="es"?ES:EN; return d[k]!=null?d[k]:EN[k]; }
+  function setLang(l){
+    lang = l;
+    nodes.forEach(function(n){ var v = (l==="es"?ES:EN)[n.getAttribute("data-i18n")]; if(v!=null) n.innerHTML=v; });
+    root.lang = l;
+    document.querySelectorAll(".seg button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang===l?"true":"false"); });
+    store("portfolio-lang", l);
+    paintTheme();
+  }
+  document.querySelectorAll(".seg button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
+
+  /* ---------- theme ---------- */
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function isLight(){ var a = root.getAttribute("data-theme"); return a ? a==="light" : !!(mq && mq.matches); }
+  function paintTheme(){
+    var light = isLight();
+    document.getElementById("theme-ico").textContent = light ? "☀" : "☾";
+    var txt = document.getElementById("theme-txt");
+    txt.setAttribute("data-i18n", light ? "ctl.light" : "ctl.dark");
+    txt.textContent = t(light ? "ctl.light" : "ctl.dark");
+    readColors();
+  }
+  document.getElementById("theme-btn").addEventListener("click", function(){
+    var next = isLight() ? "dark" : "light";
+    root.setAttribute("data-theme", next); store("portfolio-theme", next); paintTheme();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", paintTheme);
+  var savedTheme = load("portfolio-theme");
+  if (savedTheme === "light" || savedTheme === "dark") root.setAttribute("data-theme", savedTheme);
+
+  /* ---------- project filter ---------- */
+  var fbtns = document.querySelectorAll(".filters button");
+  fbtns.forEach(function(b){ b.addEventListener("click", function(){
+    var f = b.dataset.filter;
+    fbtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+    document.querySelectorAll(".card").forEach(function(c){ c.hidden = !(f==="all" || c.dataset.cat===f); });
+  }); });
+
+  /* ---------- animated network background ---------- */
+  var cv = document.getElementById("net"), ctx = cv.getContext("2d");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W=0,H=0,dpr=1,pts=[],nodeC="#38DCFF",edgeC="rgba(56,220,255,.14)",running=false,raf=0;
+  function readColors(){ var s=getComputedStyle(root); nodeC=s.getPropertyValue("--node").trim()||nodeC; edgeC=s.getPropertyValue("--edge").trim()||edgeC; if(!running) draw(); }
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.round(Math.min(90, W*H/16000));
+    pts = [];
+    for (var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+0.8,p:Math.random()*6.28});
+    draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var max = 140;
+    ctx.lineWidth = 1;
+    for (var i=0;i<pts.length;i++){
+      var a = pts[i];
+      for (var j=i+1;j<pts.length;j++){
+        var b = pts[j], dx=a.x-b.x, dy=a.y-b.y, d=dx*dx+dy*dy;
+        if (d < max*max){ ctx.globalAlpha = 1 - Math.sqrt(d)/max; ctx.strokeStyle = edgeC; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+    }
+    ctx.fillStyle = nodeC;
+    for (var k=0;k<pts.length;k++){ var q=pts[k]; ctx.globalAlpha = .55 + .45*Math.sin(q.p); ctx.beginPath(); ctx.arc(q.x,q.y,q.r,0,6.283); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  function step(){
+    for (var i=0;i<pts.length;i++){ var p=pts[i]; p.x+=p.vx; p.y+=p.vy; p.p+=.03;
+      if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; }
+    draw(); raf = requestAnimationFrame(step);
+  }
+  function start(){ if(running||reduce) return; running=true; raf=requestAnimationFrame(step); }
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+  var bgBtn = document.getElementById("bg-btn");
+  function setBg(on){
+    document.body.classList.toggle("bg-off", !on);
+    bgBtn.setAttribute("aria-pressed", on?"true":"false");
+    on ? start() : stop();
+    store("portfolio-bg", on?"on":"off");
+  }
+  bgBtn.addEventListener("click", function(){ setBg(bgBtn.getAttribute("aria-pressed")!=="true"); });
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) stop(); else if(bgBtn.getAttribute("aria-pressed")==="true") start(); });
+  window.addEventListener("resize", resize);
+
+  /* ---------- console typing loop ---------- */
+  var con = document.getElementById("console"), full = con.innerHTML;
+  function typeLoop(){
+    var lines = full.split("\n"), i = 0;
+    con.innerHTML = '<span class="caret"></span>';
+    (function next(){
+      if (i < lines.length - 1){ i++; con.innerHTML = lines.slice(0,i).join("\n") + "\n" + '<span class="caret"></span>'; setTimeout(next, i===1?500:420); }
+      else setTimeout(typeLoop, 4200);
+    })();
   }
 
-  buttons.forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
+  /* ---------- count-up stats ---------- */
+  function countUp(){
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var end = +el.dataset.count, suf = el.dataset.suffix||"", t0 = null;
+      function f(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/1200); el.textContent = Math.round(end*(1-Math.pow(1-k,3))) + suf; if(k<1) requestAnimationFrame(f); }
+      requestAnimationFrame(f);
+    });
+  }
 
-  var saved = null;
-  try { saved = localStorage.getItem("portfolio-lang"); } catch(e) {}
-  var initial = saved || ((navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en");
-  setLang(initial);
+  /* ---------- boot ---------- */
+  var savedLang = load("portfolio-lang");
+  setLang(savedLang || ((navigator.language||"en").toLowerCase().indexOf("es")===0 ? "es" : "en"));
+  resize();
+  setBg(load("portfolio-bg") !== "off");
+  if (!reduce){ setTimeout(typeLoop, 2500); countUp(); }
 })();
 </script>
 </body>
