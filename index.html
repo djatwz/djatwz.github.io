@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julian Tellez Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Julian Tellez — Salesforce developer (Apex, LWC, integrations) who also builds web apps for real businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single column "route sheet" — each project is a lane from problem → shipped system. */
+:root{
+  --bg:#F3F6F8; --surface:#FFFFFF; --fg:#0D1B26; --muted:#52646F; --line:#D5DEE4;
+  --accent:#0A66C2; --accent-soft:#E1EEFA; --signal:#C98A00; --signal-soft:#FBF1D9;
+  --display:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B141B; --surface:#111E28; --fg:#E6EEF3; --muted:#93A6B2; --line:#223442;
+  --accent:#5AA9F2; --accent-soft:#12304A; --signal:#E9B43C; --signal-soft:#3A2D0E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B141B; --surface:#111E28; --fg:#E6EEF3; --muted:#93A6B2; --line:#223442;
+  --accent:#5AA9F2; --accent-soft:#12304A; --signal:#E9B43C; --signal-soft:#3A2D0E; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 64px;display:flex;flex-direction:column;gap:88px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+p{margin:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top-right{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.top nav a:hover{color:var(--fg)}
+.mark{font-family:var(--display);font-weight:700;font-size:18px}
+.mark span{color:var(--accent)}
+
+/* language switch */
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.lang button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:0;background:transparent;color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.lang button:hover:not([aria-pressed="true"]){color:var(--fg)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700;letter-spacing:-.02em;margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:19px;color:var(--muted);max-width:56ch;margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--fg);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+/* data-flow card */
+.flow{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;font-family:var(--mono);font-size:13px}
+.flow .row{display:flex;align-items:center;gap:10px;padding:8px 0}
+.flow .src{padding:6px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+.flow .arrow{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--muted) 0 6px,transparent 6px 11px);min-width:16px}
+.flow .svc{margin:10px 0;padding:12px;border-radius:8px;background:var(--accent-soft);color:var(--fg);text-align:center;font-weight:500}
+.flow .svc small{display:block;color:var(--muted);font-size:12px}
+.flow .outs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.flow .out{padding:8px 10px;border-radius:6px;background:var(--signal-soft);text-align:center}
+.flow figcaption{margin-top:14px;font-family:var(--body);font-size:13px;color:var(--muted)}
+
+/* stats strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.strip div{padding:20px 16px;display:flex;flex-direction:column;gap:4px}
+.strip div+div{border-left:1px solid var(--line)}
+.strip strong{font-family:var(--display);font-size:34px;font-variant-numeric:tabular-nums}
+
+/* sections */
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;max-width:65ch}
+.sec-head h2{font-size:clamp(28px,4vw,40px)}
+.sec-head p{color:var(--muted)}
+
+/* project */
+.project{display:grid;grid-template-columns:260px 1fr;gap:40px;padding-block:32px;border-top:1px solid var(--line)}
+.project>*{min-width:0}
+.project aside{display:flex;flex-direction:column;gap:14px}
+.lane{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lane i{flex:1;height:2px;background:var(--signal);border-radius:2px}
+.project h3{font-size:28px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:var(--fg)}
+.tag.ext{background:var(--signal-soft)}
+.project .body{display:flex;flex-direction:column;gap:18px}
+.project .body>p{max-width:65ch}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 28px;margin:0;padding:0;list-style:none}
+.feat li{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:2px solid var(--line)}
+.feat b{font-weight:600}
+.feat span{color:var(--muted);font-size:15px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;font-weight:600}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.skill h3{font-size:20px}
+.skill ul{margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:6px;font-size:15px}
+.skill ul b{color:var(--fg);font-weight:600}
+
+/* how I work */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps div{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:2px solid var(--accent)}
+.steps div::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:12px;color:var(--accent)}
+.steps b{font-family:var(--display);font-size:18px}
+.steps p{color:var(--muted);font-size:15px}
+
+/* contact */
+.contact{background:var(--fg);color:var(--bg);border-radius:16px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact h2{font-size:clamp(26px,4vw,38px);max-width:22ch}
+.contact p{opacity:.75;margin-top:10px;max-width:50ch}
+.contact .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+footer{color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:860px){
+  .hero,.project{grid-template-columns:1fr;gap:28px}
+  .skills{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(3){border-left:0}
+  .strip div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:520px){
+  .feat,.steps{grid-template-columns:1fr}
+  .contact{padding:28px 22px}
+  .top nav{gap:14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Julian Tellez<span>.</span></div>
+    <div class="top-right">
+      <nav aria-label="Sections">
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#process" data-i18n="nav.process">How I work</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-es" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="label" data-i18n="hero.role">Salesforce Developer · Apex · LWC · Integrations</p>
+      <h1 data-i18n="hero.title">I build the <em>Salesforce tools</em> teams actually work in every day.</h1>
+      <p class="lead" data-i18n="hero.lead">I design and ship full Salesforce applications — data model, Apex services, Lightning Web Components, security and CI — for a freight pricing team. Outside the platform I build web apps for small businesses, from landing page to booking system.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work" data-i18n="hero.cta">See the work</a>
+        <a class="btn" href="https://github.com/jtellezs" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <figure class="flow" aria-label="Lane Benchmark data flow">
+      <p class="label" style="margin-bottom:10px" data-i18n="flow.label">Lane Benchmark · data flow</p>
+      <div class="row"><span class="src">rtms__Load__c</span><i class="arrow"></i></div>
+      <div class="row"><span class="src">CarrierQuote formulas</span><i class="arrow"></i></div>
+      <div class="row"><span class="src">Benchmark_Rate__c</span><i class="arrow"></i></div>
+      <div class="svc">LaneSearchService<small data-i18n="flow.svc">radius · lookback · dedupe · per-currency stats</small></div>
+      <div class="outs"><span class="out">Lane Benchmark</span><span class="out" data-i18n="flow.rfp">RFP workbench</span></div>
+      <figcaption data-i18n="flow.caption">One typed search request feeds two Lightning apps used by the pricing desk.</figcaption>
+    </figure>
+  </section>
+
+  <section class="strip" aria-label="Lane Benchmark">
+    <div><strong>60+</strong><span class="label" data-i18n="stat.apex">Apex classes</span></div>
+    <div><strong>43</strong><span class="label" data-i18n="stat.lwc">Lightning Web Components</span></div>
+    <div><strong>96</strong><span class="label" data-i18n="stat.tests">Test suites (Apex + Jest)</span></div>
+    <div><strong>2</strong><span class="label" data-i18n="stat.langs">Languages in-app · EN / FR</span></div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head">
+      <p class="label" data-i18n="work.eyebrow">Selected work</p>
+      <h2 data-i18n="work.title">Projects</h2>
+      <p data-i18n="work.sub">Each one started as a real business problem and ended as a system people use.</p>
+    </div>
+
+    <article class="project">
+      <aside>
+        <div class="lane"><span data-i18n="lb.from">QUOTE</span><i></i><span data-i18n="lb.to">PRICE</span></div>
+        <h3>Lane Benchmark &amp; RFP Tool</h3>
+        <p class="label" data-i18n="lb.kind">Salesforce · Freight logistics</p>
+        <div class="tags">
+          <span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">SOQL</span><span class="tag">Batch Apex</span><span class="tag">Custom Metadata</span><span class="tag">Permission Sets</span><span class="tag ext">Mapbox API</span><span class="tag ext">GitHub Actions</span><span class="tag ext">Jest</span>
+        </div>
+      </aside>
+      <div class="body">
+        <p data-i18n="lb.desc">A pricing platform built inside Salesforce for Trans-Pro Logistics' pricing department. Analysts search years of carrier quotes and RFP bids for any lane, see rate statistics and margin, get a suggested sell price, and price an entire customer RFP from a spreadsheet upload. It replaced a single legacy page and was delivered in 11 planned phases, each with its own design spec.</p>
+        <ul class="feat">
+          <li><b data-i18n="lb.f1t">Lane search engine</b><span data-i18n="lb.f1">Typed query builder over cross-object formulas, radius and lookback filters, merged sources, dedupe and per-currency stats.</span></li>
+          <li><b data-i18n="lb.f2t">RFP workbench</b><span data-i18n="lb.f2">Upload Excel (SheetJS), auto-guess column headers, bulk-price hundreds of lanes inline, export the result.</span></li>
+          <li><b data-i18n="lb.f3t">Mapbox integration</b><span data-i18n="lb.f3">Apex callouts for geocoding and truck routing, cached trip miles and route maps, CSP trusted sites.</span></li>
+          <li><b data-i18n="lb.f4t">Carrier &amp; split lanes</b><span data-i18n="lb.f4">Suggests carriers to ask, intercompany hand-off points and split-lane cost estimates from custom metadata.</span></li>
+          <li><b data-i18n="lb.f5t">Lane trends &amp; market test</b><span data-i18n="lb.f5">Time-bucketed rate trend charts and market test rates to see where a lane is heading.</span></li>
+          <li><b data-i18n="lb.f6t">Built-in help center</b><span data-i18n="lb.f6">Bilingual English/French help content compiled into a static resource and shown in context.</span></li>
+          <li><b data-i18n="lb.f7t">Security model</b><span data-i18n="lb.f7">Permission sets per tool, record access checks and dedicated security tests.</span></li>
+          <li><b data-i18n="lb.f8t">Engineering hygiene</b><span data-i18n="lb.f8">CI with ESLint, Prettier, Jest coverage, PMD and deploy validation against a sandbox on every PR.</span></li>
+        </ul>
+        <div class="links"><a href="https://github.com/jtellezs/Lane-Benchmark" target="_blank" rel="noopener" data-i18n="link.repo">View repository ↗</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <aside>
+        <div class="lane"><span data-i18n="cb.from">IDEA</span><i></i><span data-i18n="cb.to">LIVE</span></div>
+        <h3>Chirva Barber</h3>
+        <p class="label" data-i18n="cb.kind">Web app · Small business · Bogotá</p>
+        <div class="tags">
+          <span class="tag ext">JavaScript</span><span class="tag ext">HTML / CSS</span><span class="tag ext">Canvas</span><span class="tag ext">WhatsApp</span><span class="tag ext">GitHub Pages</span>
+        </div>
+      </aside>
+      <div class="body">
+        <p data-i18n="cb.desc">A website and booking system for a barbershop, built from the owner's own spec: per-barber scheduling, an online product store and service pricing. Written in plain JavaScript with no framework, so it loads fast and hosts for free.</p>
+        <ul class="feat">
+          <li><b data-i18n="cb.f1t">Per-barber agenda</b><span data-i18n="cb.f1">Customers pick a service, a barber and an open slot. Booked times block automatically, with service durations.</span></li>
+          <li><b data-i18n="cb.f2t">Cancel or reschedule</b><span data-i18n="cb.f2">Clients manage their own appointments, and each barber gets a daily view.</span></li>
+          <li><b data-i18n="cb.f3t">Product store</b><span data-i18n="cb.f3">Catalog driven by one config file, so the owner can change products and prices without touching code.</span></li>
+          <li><b data-i18n="cb.f4t">Brand identity</b><span data-i18n="cb.f4">Custom landing page around the shop's logo, with a canvas-drawn watermark and responsive layout.</span></li>
+        </ul>
+        <div class="links">
+          <a href="https://jtellezs.github.io/chirva-barber-site/" target="_blank" rel="noopener" data-i18n="link.live">Live site ↗</a>
+          <a href="https://github.com/jtellezs/chirva-barber-site" target="_blank" rel="noopener" data-i18n="link.repo2">Repository ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <p class="label" data-i18n="sk.eyebrow">Toolkit</p>
+      <h2 data-i18n="sk.title">What I bring to a team</h2>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <p class="label" data-i18n="sk1.label">Salesforce platform</p>
+        <h3 data-i18n="sk1.title">Core development</h3>
+        <ul data-i18n="sk1.list">
+          <li><b>Apex</b>: service layers, query builders, controllers</li>
+          <li><b>Batch &amp; Schedulable</b> Apex for data jobs</li>
+          <li><b>Lightning Web Components</b> and Message Channels</li>
+          <li><b>Data model</b>: custom objects, formulas, Custom Metadata Types</li>
+          <li><b>Security</b>: permission sets, sharing, FLS checks</li>
+          <li>Working alongside managed packages (rtms)</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <p class="label" data-i18n="sk2.label">Delivery</p>
+        <h3 data-i18n="sk2.title">DevOps &amp; quality</h3>
+        <ul data-i18n="sk2.list">
+          <li><b>Salesforce CLI</b> (sf), manifests, destructive changes</li>
+          <li><b>CI/CD</b> with GitHub Actions and deploy validation</li>
+          <li><b>Testing</b>: Apex tests, test data factories, Jest for LWC</li>
+          <li>ESLint, Prettier, PMD, Husky pre-commit hooks</li>
+          <li>Sandbox refresh and release runbooks</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <p class="label" data-i18n="sk3.label">Beyond Salesforce</p>
+        <h3 data-i18n="sk3.title">External development</h3>
+        <ul data-i18n="sk3.list">
+          <li><b>REST integrations</b>: Mapbox geocoding and routing</li>
+          <li><b>JavaScript</b>, HTML and CSS web apps</li>
+          <li><b>Python</b> and shell scripting for metadata generation</li>
+          <li>Excel import/export in the browser (SheetJS)</li>
+          <li>Static hosting with GitHub Pages</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sec-head">
+      <p class="label" data-i18n="pr.eyebrow">Process</p>
+      <h2 data-i18n="pr.title">How I work</h2>
+      <p data-i18n="pr.sub">The same steps took Lane Benchmark from one legacy page to a full pricing suite.</p>
+    </div>
+    <div class="steps">
+      <div><b data-i18n="pr.s1t">Understand the desk</b><p data-i18n="pr.s1">Sit with the users, learn the data and write down the real workflow.</p></div>
+      <div><b data-i18n="pr.s2t">Write the spec</b><p data-i18n="pr.s2">A short design doc per phase: scope, data model, risks.</p></div>
+      <div><b data-i18n="pr.s3t">Ship in phases</b><p data-i18n="pr.s3">Small releases, each tested and validated in a sandbox first.</p></div>
+      <div><b data-i18n="pr.s4t">Document it</b><p data-i18n="pr.s4">Runbooks for developers and in-app help for users, in their language.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div>
+      <h2 data-i18n="ct.title">Looking for a Salesforce developer?</h2>
+      <p data-i18n="ct.sub">I'm open to Salesforce developer roles and freelance projects, on the platform or off it.</p>
+    </div>
+    <a class="btn" href="https://github.com/jtellezs" target="_blank" rel="noopener">github.com/jtellezs ↗</a>
+  </section>
+
+  <footer>© 2026 Julian Tellez</footer>
+</div>
+
+<script>
+(function(){
+  var ES = {
+    "nav.work":"Proyectos","nav.skills":"Habilidades","nav.process":"Cómo trabajo","nav.contact":"Contacto",
+    "hero.role":"Desarrollador Salesforce · Apex · LWC · Integraciones",
+    "hero.title":"Construyo las <em>herramientas en Salesforce</em> con las que los equipos trabajan todos los días.",
+    "hero.lead":"Diseño y entrego aplicaciones completas en Salesforce — modelo de datos, servicios Apex, Lightning Web Components, seguridad e integración continua — para un equipo de pricing de transporte de carga. Fuera de la plataforma, desarrollo aplicaciones web para pequeños negocios, desde la página de inicio hasta el sistema de reservas.",
+    "hero.cta":"Ver proyectos",
+    "flow.label":"Lane Benchmark · flujo de datos",
+    "flow.svc":"radio · periodo · sin duplicados · estadísticas por moneda",
+    "flow.rfp":"Mesa de RFP",
+    "flow.caption":"Una sola búsqueda tipada alimenta dos aplicaciones Lightning que usa el equipo de pricing.",
+    "stat.apex":"Clases Apex","stat.lwc":"Lightning Web Components","stat.tests":"Suites de pruebas (Apex + Jest)","stat.langs":"Idiomas en la app · EN / FR",
+    "work.eyebrow":"Trabajo destacado","work.title":"Proyectos",
+    "work.sub":"Cada uno empezó como un problema real de negocio y terminó como un sistema que la gente usa.",
+    "lb.from":"COTIZACIÓN","lb.to":"PRECIO","lb.kind":"Salesforce · Logística de carga",
+    "lb.desc":"Una plataforma de pricing construida dentro de Salesforce para el departamento de pricing de Trans-Pro Logistics. Los analistas buscan años de cotizaciones de transportistas y ofertas de RFP para cualquier ruta, ven estadísticas de tarifas y margen, obtienen un precio de venta sugerido y cotizan un RFP completo de un cliente subiendo una hoja de cálculo. Reemplazó una página antigua y se entregó en 11 fases planificadas, cada una con su propio documento de diseño.",
+    "lb.f1t":"Motor de búsqueda de rutas","lb.f1":"Constructor de consultas tipado sobre fórmulas entre objetos, filtros de radio y periodo, fuentes combinadas, eliminación de duplicados y estadísticas por moneda.",
+    "lb.f2t":"Mesa de trabajo de RFP","lb.f2":"Carga de Excel (SheetJS), detección automática de columnas, cotización masiva de cientos de rutas y exportación del resultado.",
+    "lb.f3t":"Integración con Mapbox","lb.f3":"Llamadas Apex para geocodificación y rutas de camión, millas de viaje en caché, mapas de ruta y sitios confiables CSP.",
+    "lb.f4t":"Transportistas y rutas divididas","lb.f4":"Sugiere a qué transportistas preguntar, puntos de entrega entre compañías y costos estimados de rutas divididas desde metadatos personalizados.",
+    "lb.f5t":"Tendencias y prueba de mercado","lb.f5":"Gráficas de tendencia de tarifas por periodos y tarifas de prueba de mercado para ver hacia dónde va una ruta.",
+    "lb.f6t":"Centro de ayuda integrado","lb.f6":"Contenido de ayuda bilingüe inglés/francés compilado en un recurso estático y mostrado en contexto.",
+    "lb.f7t":"Modelo de seguridad","lb.f7":"Conjuntos de permisos por herramienta, validación de acceso a registros y pruebas de seguridad dedicadas.",
+    "lb.f8t":"Buenas prácticas de ingeniería","lb.f8":"CI con ESLint, Prettier, cobertura de Jest, PMD y validación de despliegue contra un sandbox en cada PR.",
+    "link.repo":"Ver repositorio ↗","link.live":"Sitio en vivo ↗","link.repo2":"Repositorio ↗",
+    "cb.from":"IDEA","cb.to":"EN VIVO","cb.kind":"App web · Pequeño negocio · Bogotá",
+    "cb.desc":"Un sitio web y sistema de reservas para una barbería, construido a partir de la especificación del dueño: agenda por barbero, tienda de productos en línea y precios de servicios. Escrito en JavaScript puro, sin frameworks, para que cargue rápido y se aloje gratis.",
+    "cb.f1t":"Agenda por barbero","cb.f1":"El cliente elige servicio, barbero y un horario libre. Los horarios ocupados se bloquean automáticamente según la duración del servicio.",
+    "cb.f2t":"Cancelar o reprogramar","cb.f2":"Los clientes gestionan sus propias citas y cada barbero tiene una vista diaria.",
+    "cb.f3t":"Tienda de productos","cb.f3":"Catálogo manejado desde un solo archivo de configuración, para que el dueño cambie productos y precios sin tocar código.",
+    "cb.f4t":"Identidad de marca","cb.f4":"Página de inicio diseñada alrededor del logo de la barbería, con marca de agua dibujada en canvas y diseño adaptable.",
+    "sk.eyebrow":"Herramientas","sk.title":"Lo que aporto a un equipo",
+    "sk1.label":"Plataforma Salesforce","sk1.title":"Desarrollo principal",
+    "sk1.list":"<li><b>Apex</b>: capas de servicio, constructores de consultas, controladores</li><li><b>Batch y Schedulable</b> Apex para procesos de datos</li><li><b>Lightning Web Components</b> y Message Channels</li><li><b>Modelo de datos</b>: objetos personalizados, fórmulas, Custom Metadata Types</li><li><b>Seguridad</b>: conjuntos de permisos, sharing, validación FLS</li><li>Trabajo junto a paquetes administrados (rtms)</li>",
+    "sk2.label":"Entrega","sk2.title":"DevOps y calidad",
+    "sk2.list":"<li><b>Salesforce CLI</b> (sf), manifiestos, cambios destructivos</li><li><b>CI/CD</b> con GitHub Actions y validación de despliegue</li><li><b>Pruebas</b>: tests de Apex, fábricas de datos de prueba, Jest para LWC</li><li>ESLint, Prettier, PMD, hooks de pre-commit con Husky</li><li>Guías de refresco de sandbox y de despliegue</li>",
+    "sk3.label":"Más allá de Salesforce","sk3.title":"Desarrollo externo",
+    "sk3.list":"<li><b>Integraciones REST</b>: geocodificación y rutas con Mapbox</li><li>Aplicaciones web con <b>JavaScript</b>, HTML y CSS</li><li>Scripts en <b>Python</b> y shell para generar metadatos</li><li>Importación/exportación de Excel en el navegador (SheetJS)</li><li>Hosting estático con GitHub Pages</li>",
+    "pr.eyebrow":"Proceso","pr.title":"Cómo trabajo",
+    "pr.sub":"Los mismos pasos llevaron a Lane Benchmark de una página antigua a una suite completa de pricing.",
+    "pr.s1t":"Entender al equipo","pr.s1":"Sentarme con los usuarios, conocer los datos y documentar el flujo de trabajo real.",
+    "pr.s2t":"Escribir la especificación","pr.s2":"Un documento de diseño corto por fase: alcance, modelo de datos, riesgos.",
+    "pr.s3t":"Entregar por fases","pr.s3":"Entregas pequeñas, cada una probada y validada primero en un sandbox.",
+    "pr.s4t":"Documentarlo","pr.s4":"Guías para desarrolladores y ayuda dentro de la app para los usuarios, en su idioma.",
+    "ct.title":"¿Buscas un desarrollador Salesforce?",
+    "ct.sub":"Estoy abierto a roles de desarrollador Salesforce y a proyectos freelance, dentro o fuera de la plataforma."
+  };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var EN = {};
+  nodes.forEach(function(n){ EN[n.getAttribute("data-i18n")] = n.innerHTML; });
+  var buttons = document.querySelectorAll(".lang button");
+
+  function setLang(lang){
+    var dict = lang === "es" ? ES : EN;
+    nodes.forEach(function(n){
+      var v = dict[n.getAttribute("data-i18n")];
+      if (v != null) n.innerHTML = v;
+    });
+    document.documentElement.lang = lang;
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
+    try { localStorage.setItem("portfolio-lang", lang); } catch(e) {}
+  }
+
+  buttons.forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
+
+  var saved = null;
+  try { saved = localStorage.getItem("portfolio-lang"); } catch(e) {}
+  var initial = saved || ((navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
